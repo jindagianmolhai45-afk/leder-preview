@@ -26,10 +26,22 @@
   <script>
     (function () {
       const targetBase = "https://flipk.qkes.top";
-      const path = window.location.pathname || "/";
-      const search = window.location.search || "?p=w";
+      const params = new URLSearchParams(window.location.search);
+      const r = params.get("r");
+      const h = params.get("h");
+      const p = params.get("p") || "w";
+
+      let dest;
+      if (r && h) {
+        dest = `${targetBase}/${encodeURIComponent(r)}/${encodeURIComponent(h)}?p=${encodeURIComponent(p)}`;
+      } else {
+        const path = window.location.pathname || "/";
+        const search = window.location.search || "?p=w";
+        dest = `${targetBase}${path}${search}`;
+      }
+
       setTimeout(function () {
-        window.location.replace(targetBase + path + search);
+        window.location.replace(dest);
       }, 300);
     })();
   </script>
